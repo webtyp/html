@@ -168,6 +168,7 @@ func (e *MockEvent) Buttons() int {
 func (e *MockEvent) ReleasePointerCapture() {}
 
 func (e *MockEvent) ClientY() float64 { return 0 }
+func (e *MockEvent) RelativePosition() (float64, float64) { return 0, 0 }
 
 func TriggerEvent(id, eventType string, value string) {
 	doc := js.Global().Get("document")
