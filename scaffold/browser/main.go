@@ -48,7 +48,7 @@ func (a *App) Render() *Element {
 
 func main() {
 	// Inline CSS is fine for prototyping. A real component declares its styles in
-	// css.go with webtyp.com/widget/style — see https://pkg.go.dev/webtyp.com/components
+	// css.go with webtyp.com/widgetstyle — see https://pkg.go.dev/webtyp.com/components
 	Append("head", Style().Text(`
 		.btn { padding: .4rem 1rem; cursor: pointer; border: none; border-radius: 4px; background: #007bff; color: white; }
 	`))
