@@ -3,7 +3,7 @@ module webtyp.com/html
 go 1.27.4
 
 require (
-	webtyp.com/dom v0.13.37
+	webtyp.com/dom v0.13.38
 	webtyp.com/fmt v1.0.2
 )
 
