@@ -3,11 +3,11 @@
 package html_test
 
 import (
-	"syscall/js"
 	"testing"
 
 	"webtyp.com/dom"
 	. "webtyp.com/html"
+	"webtyp.com/js"
 )
 
 // FocusUpdater is a component with a text input that uses Bind to handle reactivity.
@@ -22,7 +22,7 @@ func (c *FocusUpdater) Init(ctx dom.Ctx) {
 
 func (c *FocusUpdater) Render() *dom.Element {
 	return Div().Child(
-		Input("text").ID(c.GetID()+"-input").Bind(c.filterTerm),
+		Input("text").ID(c.GetID() + "-input").Bind(c.filterTerm),
 	)
 }
 

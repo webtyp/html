@@ -10,10 +10,13 @@ type DocumentOptions struct {
 	Title        string
 	CSSURL       string // <link rel="stylesheet">
 	CSSIntegrity string // optional SRI hash (e.g. "sha384-...") for CSSURL
-	JSURL        string // <script src defer>
-	JSIntegrity  string // optional SRI hash (e.g. "sha384-...") for JSURL
-	FaviconURL   string // <link rel="icon">
-	Head         string // extra markup for <head> (optional)
+	// ThemeURL is a second stylesheet linked right after CSSURL: the token overrides of one site (its brand colours)
+	// over a stylesheet many sites share. Linked after it, so its values win.
+	ThemeURL    string
+	JSURL       string // <script src defer>
+	JSIntegrity string // optional SRI hash (e.g. "sha384-...") for JSURL
+	FaviconURL  string // <link rel="icon">
+	Head        string // extra markup for <head> (optional)
 
 	// Description, Canonical and Image are the per-page metadata a search or
 	// answer engine reads. They are typed fields rather than markup pushed
@@ -85,6 +88,9 @@ func Document(opts DocumentOptions, body ...Component) *Element {
 			link.Attr("integrity", opts.CSSIntegrity).Attr("crossorigin", "anonymous")
 		}
 		head.Child(link)
+	}
+	if opts.ThemeURL != "" {
+		head.Child(NewElement("link").NoCloseTag().Attr("rel", "stylesheet").Attr("href", opts.ThemeURL))
 	}
 	if opts.JSURL != "" {
 		script := NewElement("script").Attr("src", opts.JSURL).Attr("defer", "")

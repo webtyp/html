@@ -164,3 +164,16 @@ func TestDocumentOmitsUnsetSEOFields(t *testing.T) {
 		t.Errorf("og:title should follow a set Title, got:\n%s", got)
 	}
 }
+
+// A site's theme overrides the shared stylesheet only if it is linked after it.
+func TestDocumentThemeLinkedAfterSharedStylesheet(t *testing.T) {
+	got := DocumentString(DocumentOptions{CSSURL: "/style.css", ThemeURL: "/site/theme.css"})
+	shared := strings.Index(got, `href='/style.css'`)
+	theme := strings.Index(got, `href='/site/theme.css'`)
+	if shared < 0 || theme < 0 {
+		t.Fatalf("want both stylesheets linked, got %s", got)
+	}
+	if theme < shared {
+		t.Fatalf("theme linked before the shared stylesheet: its overrides would lose\n%s", got)
+	}
+}

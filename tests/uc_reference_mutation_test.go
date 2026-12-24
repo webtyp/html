@@ -4,11 +4,11 @@ package html_test
 
 import (
 	"strings"
-	"syscall/js"
 	"testing"
 
 	"webtyp.com/dom"
 	. "webtyp.com/html"
+	"webtyp.com/js"
 )
 
 func TestReference_SetValue_PreservesListeners(t *testing.T) {

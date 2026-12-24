@@ -3,11 +3,11 @@
 package html_test
 
 import (
-	"syscall/js"
 	"testing"
 
 	"webtyp.com/dom"
 	. "webtyp.com/html"
+	"webtyp.com/js"
 )
 
 func TestElementMethods(t *testing.T) {
