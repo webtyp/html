@@ -74,4 +74,3 @@ func SelectedOption(value, text string) *Element {
 }
 func Br() *Element { return NewElement("br").NoCloseTag() }
 func Hr() *Element { return NewElement("hr").NoCloseTag() }
-

@@ -177,3 +177,18 @@ func TestDocumentThemeLinkedAfterSharedStylesheet(t *testing.T) {
 		t.Fatalf("theme linked before the shared stylesheet: its overrides would lose\n%s", got)
 	}
 }
+
+func TestDocumentSiteNameAndGoogleVerification(t *testing.T) {
+	out := DocumentString(DocumentOptions{Title: "T", SiteName: "Acme", GoogleVerification: "abc-123_x"})
+	for _, want := range []string{
+		"<meta property='og:site_name' content='Acme'>",
+		"<meta name='google-site-verification' content='abc-123_x'>",
+	} {
+		if !strings.Contains(strings.ReplaceAll(out, `"`, "'"), want) {
+			t.Errorf("missing %s in %s", want, out)
+		}
+	}
+	if plain := DocumentString(DocumentOptions{Title: "T"}); strings.Contains(plain, "site_name") || strings.Contains(plain, "google") {
+		t.Errorf("unset fields must not be written: %s", plain)
+	}
+}

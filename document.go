@@ -26,6 +26,11 @@ type DocumentOptions struct {
 	Description string // <meta name="description"> and og:description
 	Canonical   string // absolute URL; <link rel="canonical"> and og:url
 	Image       string // absolute URL; og:image
+	SiteName    string // og:site_name: the short name of the whole site, the same on every page
+
+	// GoogleVerification is the code Google Search Console gives to prove who owns the site:
+	// <meta name="google-site-verification">.
+	GoogleVerification string
 
 	// JSONLD is a schema.org document embedded as
 	// <script type="application/ld+json">. It stays a string because its
@@ -75,6 +80,12 @@ func Document(opts DocumentOptions, body ...Component) *Element {
 	}
 	if opts.Image != "" {
 		head.Child(metaProperty("og:image", opts.Image))
+	}
+	if opts.SiteName != "" {
+		head.Child(metaProperty("og:site_name", opts.SiteName))
+	}
+	if opts.GoogleVerification != "" {
+		head.Child(metaNamed("google-site-verification", opts.GoogleVerification))
 	}
 	if opts.JSONLD != "" {
 		head.Child(NewElement("script").Attr("type", "application/ld+json").Raw(Trust(opts.JSONLD)))
